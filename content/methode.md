@@ -6,15 +6,15 @@ lede: "The rules every atelier follows. They are written before the code, so the
 
 ## Open weights, local first
 
-Work starts from models whose weights and licence permit inspection,
-modification and local use. Training and evaluation run on hardware under our
-control. Hosted model APIs are not part of the chain unless a task definition
-requires one explicitly.
+Model selection is restricted to weights and licences that permit inspection,
+modification and local use. Training and evaluation are performed on hardware
+under our control. Hosted model APIs are used only if explicitly required by
+the task definition.
 
 ## The run record
 
-Every training, editing or evaluation run writes a record next to its outputs.
-A result that cannot be traced to its record is not reported.
+Each training, editing or evaluation run is documented alongside its outputs.
+Only results traceable to the corresponding run record are reported.
 
 | Field | Content |
 |---|---|
@@ -29,34 +29,35 @@ A result that cannot be traced to its record is not reported.
 
 ## Weights are artefacts, not source
 
-Checkpoints, datasets, caches and run directories stay out of git. Released
-artefacts go to an archive with a persistent identifier and a model card that
-names the base model, the data, the record and the known limitations.
+Checkpoints, datasets, caches and run directories are kept outside Git.
+Released artefacts are archived with a persistent identifier. The accompanying
+model card identifies the base model, the data, the run record and the known
+limitations.
 
 ## Safe loading
 
-Weights are read from `safetensors`. Pickle-based formats (`.bin`, `.pt`,
-`.pth`, `.ckpt`, `.pkl`) can execute code when loaded; they are opened only
-from a trusted source. `trust_remote_code` stays off unless the remote code has
-been reviewed and its revision pinned. Model and dataset downloads are pinned
-to a commit hash.
+Weights are read from `safetensors`. Loading pickle-based formats (`.bin`, `.pt`,
+`.pth`, `.ckpt`, `.pkl`) can execute code. These files are therefore opened only
+if obtained from a trusted source. Enabling `trust_remote_code` requires prior
+review of the remote code and a pinned revision. Model and dataset downloads
+are pinned to a commit hash.
 
 ## Licensing and memorisation
 
-A fine-tuned model inherits obligations from its base model and from its
-training data. Open-weight licences differ in what they permit; they are
-checked before training and again before release.
+The licence obligations of the base model and the training data also apply
+to the fine-tuned model. As the permissions granted by open-weight licences
+vary, each licence is checked before training and again before release.
 
-Models can memorise and reproduce training examples. Weights, adapters and
-generated samples from a model trained on restricted or personal data carry
-that data's restrictions and are not published. Evaluation items used for a
-reported result must not appear in the training data, and the check that
-established this is part of the record.
+Models can memorise and reproduce training examples. If restricted or
+personal data are used for training, the same restrictions apply to the
+resulting weights, adapters and generated samples. These outputs are not
+published. Evaluation items used for a reported result must be absent from
+the training data. The run record documents how this was verified.
 
 ## Status scale
 
-Each atelier shows a status stamp. It describes the code in the repository,
-not an ambition.
+The status stamp for each atelier refers to the code currently in the
+repository. Planned functionality is excluded from the assessment.
 
 | Stamp | Meaning |
 |---|---|
